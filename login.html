@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Login to TaskFlow - Modern Todo App">
+    <meta name="theme-color" content="#6366f1">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>" media='(prefers-color-scheme: dark)'>
+    
+    <title>TaskFlow - Login</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-modal auth-modal--compact" id="authModal">
+            <!-- Auth Tabs -->
+            <div class="auth-tabs" id="authTabs">
+                <button class="tab-btn active" data-section="signin" type="button">Sign In</button>
+                <button class="tab-btn" data-section="signup" type="button">Sign Up</button>
+            </div>
+            
+            <!-- Sign In Section -->
+            <div class="auth-section signin-section active" id="signinSection">
+                <div class="auth-content">
+                    <h1>Sign In</h1>
+                    
+                    <form id="loginForm" class="auth-form" autocomplete="off" autocapitalize="none" spellcheck="false">
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email">
+                            <span class="error-message" id="emailError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="password" name="password" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+                                <button type="button" class="password-toggle" onclick="togglePassword('password')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <span class="error-message" id="passwordError"></span>
+                        </div>
+
+                        <div class="form-options">
+                            <label class="checkbox-wrapper">
+                                <input type="checkbox" id="rememberMe" name="rememberMe">
+                                <span class="checkmark"></span>
+                                Remember me
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">
+                            SIGN IN
+                        </button>
+                        
+                    </form>
+                    
+                    
+                </div>
+            </div>
+
+            <!-- Sign Up Section -->
+            <div class="auth-section signup-section" id="signupSection">
+                <div class="auth-content">
+                    <!-- Desktop content (visible on desktop only) -->
+                    <div class="signup-desktop">
+                    <h2>Hello, Friend!</h2>
+                    <p>New to TaskFlow? Create an account and start organizing your tasks like a pro!</p>
+                    <div class="welcome-features">
+                        <div class="feature-item">
+                            <i class="fas fa-plus-circle"></i>
+                            <span>Create tasks easily</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Set due dates</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-tags"></i>
+                            <span>Organize by categories</span>
+                        </div>
+                    </div>
+                    <div class="auth-button-spacer"></div>
+                    <a href="signup.html" class="btn btn-primary btn-full">SIGN UP</a>
+                    </div>
+
+                    <!-- Mobile inline form (visible on mobile only) -->
+                    <div class="signup-inline-mobile" style="display: none;">
+                        <h1>Create Account</h1>
+                        <form id="signupForm" class="auth-form" autocomplete="off" autocapitalize="none" spellcheck="false">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" name="fullName" required autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" placeholder="Your full name">
+                            <span class="error-message" id="fullNameError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email" placeholder="you@example.com">
+                            <span class="error-message" id="emailError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="password" name="password" required autocomplete="off" placeholder="Create a password">
+                                <button type="button" class="password-toggle" onclick="togglePassword('password')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <span class="error-message" id="passwordError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm Password</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="confirmPassword" name="confirmPassword" required autocomplete="off" placeholder="Repeat password">
+                                <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <span class="error-message" id="confirmPasswordError"></span>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">SIGN UP</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Password toggle functionality
+        function togglePassword(fieldId) {
+            const field = document.getElementById(fieldId);
+            const toggle = field.parentElement.querySelector('.password-toggle i');
+            
+            if (field.type === 'password') {
+                field.type = 'text';
+                toggle.classList.remove('fa-eye');
+                toggle.classList.add('fa-eye-slash');
+            } else {
+                field.type = 'password';
+                toggle.classList.remove('fa-eye-slash');
+                toggle.classList.add('fa-eye');
+            }
+        }
+        
+        // Check authentication status after DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            // AuthManager is initialized by script.js, just check if user is authenticated
+            if (window.authManager && window.authManager.currentUser) {
+                console.log('User already authenticated, redirecting to main app...');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 100);
+            }
+        });
+        
+        // Auth tabs functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.getElementById('authTabs');
+            const signinSection = document.getElementById('signinSection');
+            const signupSection = document.getElementById('signupSection');
+            const toggleBtns = document.querySelectorAll('.auth-tabs .tab-btn');
+            
+            if (tabs) {
+                const applyTabState = (section) => {
+                    toggleBtns.forEach(b => b.classList.toggle('active', b.dataset.section === section));
+                    if (window.innerWidth <= 768) {
+                        signinSection.classList.toggle('active', section === 'signin');
+                        signupSection.classList.toggle('active', section === 'signup');
+                        // Reset inline styles to avoid lingering display overrides
+                        signinSection.style.display = '';
+                        signupSection.style.display = '';
+                    } else {
+                        // On desktop, keep both visible (original layout)
+                        signinSection.style.display = 'flex';
+                        signupSection.style.display = '';
+                    }
+                };
+
+                // Initialize to whatever tab is currently marked active
+                const activeBtn = document.querySelector('.auth-tabs .tab-btn.active');
+                applyTabState(activeBtn ? activeBtn.dataset.section : 'signin');
+                
+                toggleBtns.forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        applyTabState(this.dataset.section);
+                    });
+                });
+
+                // Re-apply on resize to handle orientation changes
+                window.addEventListener('resize', () => {
+                    const active = document.querySelector('.auth-tabs .tab-btn.active');
+                    applyTabState(active ? active.dataset.section : 'signin');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
